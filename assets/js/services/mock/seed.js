@@ -58,7 +58,7 @@ export function seedDatabase() {
   Object.assign(t('t3'), { status: 'in_progress', remaining_hours: 2, actual_hours: 0.5 }); t('t3').subtasks[0].done = true;
 
   return {
-    user: { id: 1, name: 'Alex', email: 'alex@example.com', photo_url: null }, // sample user; Sign up renames it
+    user: { id: 1, name: 'Alex', email: 'alex@example.com', photo_url: null }, // sample user
     goal: {
       id: 1, title: 'Learn JavaScript and build a project', status: 'active',
       start_date: d1, deadline: nthWorkingDay(today, 22),

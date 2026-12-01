@@ -100,8 +100,6 @@
 .menu a:hover, .menu button:hover, .menu a:focus-visible, .menu button:focus-visible { background: var(--brand-50); box-shadow: none; }
 .menu a[aria-current="page"] { background: var(--brand-50); color: var(--brand); }
 .menu svg { color: var(--muted); }
-.menu hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
-.menu .out, .menu .out svg { color: var(--danger-ink); }
 
 .av {
   width: 38px; height: 38px; border-radius: 50%; flex: none; overflow: hidden;

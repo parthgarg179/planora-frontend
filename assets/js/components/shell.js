@@ -1,13 +1,12 @@
 /**
- * shell.js — the app chrome shared by every logged-in page:
+ * shell.js — the app chrome shared by every page:
  *   - main navigation (bottom tab bar on phones, blue sidebar from 768px; same links, CSS decides)
  *   - phone top bar (logo, "New goal" button)
  *   - bell + profile button: in the top bar on phones, at the bottom of the sidebar on bigger screens
- *   - profile menu, and the "Demo mode" banner when running on sample data
+ *   - profile menu
  * Usage: const user = await mountShell('home')   (the key of the current page)
  */
 import { api } from '../services/api.js';
-import { clearToken } from '../services/session.js';
 import { icon } from '../core/icons.js';
 import { esc } from '../core/dom.js';
 import { mountNotifications } from './notifications.js';
@@ -84,15 +83,6 @@ function openMenu(btn, active) {
     <div role="menu" aria-label="Account">
       <a href="profile.html" role="menuitem"${current('profile', active)}>${icon('user', 16)}Personal details</a>
       <a href="preferences.html" role="menuitem"${current('preferences', active)}>${icon('gear', 16)}Preferences</a>
-      <hr>
-      <button class="out" type="button" role="menuitem" data-logout>${icon('logout', 16)}Log out</button>
     </div>`;
-  menuEl.querySelector('[data-logout]').addEventListener('click', logout);
   openPopover(btn, menuEl, { menu: true });
-}
-
-async function logout() {
-  try { await api.logout(); } catch { /* log out locally anyway */ }
-  clearToken();
-  location.href = '../index.html';
 }

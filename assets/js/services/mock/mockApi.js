@@ -40,11 +40,7 @@ function logUpdate(db, title, text) {
   return st;
 }
 
-/* ---------------- auth & account ---------------- */
-// Mock accepts any email + password. The real backend must check them.
-export function login({ email }) { const db = load(); db.user.email = email; save(db); return delay({ token: 'mock-token', user: db.user }); }
-export function signup({ name, email }) { const db = load(); db.user.name = name; db.user.email = email; save(db); return delay({ token: 'mock-token', user: db.user }); }
-export const logout = () => delay(null);
+/* ---------------- account ---------------- */
 export const getMe = () => delay(load().user);
 export function updateMe(patch) { const db = load(); Object.assign(db.user, patch); save(db); return delay(db.user); }
 // Mock: counts finished sample tasks in this one goal (the real backend counts across all goals).

@@ -1,5 +1,4 @@
 /* page.js — common start-up for every logged-in page. */
-import { requireLogin } from '../services/session.js';
 import { mountShell } from './shell.js';
 import { esc, toast } from '../core/dom.js';
 import { icon } from '../core/icons.js';
@@ -10,11 +9,10 @@ export function flash(msg) { try { sessionStorage.setItem(FLASH_KEY, msg); } cat
 function showFlash() { try { const m = sessionStorage.getItem(FLASH_KEY); if (m) { sessionStorage.removeItem(FLASH_KEY); toast(m); } } catch { /* ignore */ } }
 
 /**
- * startPage('home', render) → checks login, draws the shell (navigation, bell, profile), then calls render().
+ * startPage('home', render) → draws the shell (navigation, bell, profile), then calls render().
  * Any error from render is shown in the main area instead of failing silently.
  */
 export async function startPage(key, render) {
-  if (!requireLogin()) return;
   document.body.dataset.page = key;
   const main = document.getElementById('main');
   main.setAttribute('aria-busy', 'true');
