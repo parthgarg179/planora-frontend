@@ -1,4 +1,4 @@
-/* Personal details — photo, name, email, password.
+/* Personal details — photo, name and email.
    Messages update in place, so a failed save never wipes what the user typed. */
 import { api } from '../services/api.js';
 import { startPage } from '../components/page.js';
@@ -30,19 +30,6 @@ function render() {
       </div>
       <p class="msg" id="msg-details" aria-live="polite"></p>
       <div><button class="btn primary" type="submit">Save changes</button></div>
-    </form></section>
-
-    <section class="card" aria-labelledby="pw-h"><form class="form" id="password" novalidate>
-      <h2 class="form-title" id="pw-h">Change password</h2>
-      <input type="text" name="username" autocomplete="username" value="${esc(user.email)}" hidden>
-      <label class="fld">Current password<input id="pw-current" type="password" autocomplete="current-password" required></label>
-      <div class="row">
-        <label class="fld">New password<input id="pw-new" type="password" autocomplete="new-password" minlength="8" aria-describedby="pw-hint" required></label>
-        <label class="fld">Confirm new password<input id="pw-confirm" type="password" autocomplete="new-password" required></label>
-      </div>
-      <p class="fld-hint" id="pw-hint">At least 8 characters</p>
-      <p class="msg" id="msg-password" aria-live="polite"></p>
-      <div><button class="btn" type="submit">Update password</button></div>
     </form></section></div>`;
 }
 
@@ -74,19 +61,6 @@ function bind() {
       if (!name) return say('details', false, 'Name can’t be empty.', 'name');
       if (!validEmail(email)) return say('details', false, 'Enter a valid email address.', 'email');
       return saveUser({ name, email }, 'details', 'Saved.');
-    }
-    if (e.target.id === 'password') {
-      const cur = main.querySelector('#pw-current').value;
-      const nw = main.querySelector('#pw-new').value;
-      const cf = main.querySelector('#pw-confirm').value;
-      if (!cur) return say('password', false, 'Enter your current password.', 'pw-current');
-      if (nw.length < 8) return say('password', false, 'New password must be at least 8 characters.', 'pw-new');
-      if (nw !== cf) return say('password', false, 'The new passwords don’t match.', 'pw-confirm');
-      try {
-        await api.changePassword({ current_password: cur, new_password: nw });
-        e.target.reset();
-        say('password', true, 'Password updated.');
-      } catch (err) { say('password', false, err.message, 'pw-current'); }
     }
   });
   main.addEventListener('click', e => {

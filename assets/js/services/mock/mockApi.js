@@ -48,11 +48,6 @@ export function getEstimates() {
   const finished = load().tasks.filter(t => t.status === 'done' && t.actual_hours > 0).length;
   return delay({ finished_tasks: finished, threshold: 20, model_ready: true, model_synthetic: true });
 }
-export function changePassword({ current_password, new_password }) {
-  if (!current_password) return fail('Enter your current password.');
-  if (!new_password || new_password.length < 8) return fail('New password must be at least 8 characters.');
-  return delay(null);
-}
 
 /* ---------------- goals ---------------- */
 // Mock keeps a single goal (a new goal replaces it). The real backend supports several active goals.
